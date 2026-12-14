@@ -1,0 +1,28 @@
+# Render Blueprint: Render > New > Blueprint > pick this repo. It creates the API and a Postgres database.
+# Fill in the variables marked sync:false in Render's dashboard when asked.
+databases:
+  - name: phantom-db
+    plan: free
+
+services:
+  - type: web
+    name: phantom-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      - { key: DATABASE_URL, fromDatabase: { name: phantom-db, property: connectionString } }
+      - { key: ENV, value: prod }
+      - { key: APP_ROLE, value: all }
+      - { key: COOKIE_SECURE, value: "true" }
+      - { key: COOKIE_PATH, value: /api/auth }     # the dashboard proxies the API under /api
+      - { key: TRUST_PROXY, value: "true" }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: DATA_ENC_KEY, sync: false }          # python -c "import os,base64;print(base64.b64encode(os.urandom(32)).decode())"
+      - { key: LOCAL_KMS_MASTER_KEY, sync: false }  # same command, a different value
+      - { key: ADMIN_API_KEY, generateValue: true }
+      - { key: FRONTEND_URL, sync: false }          # your dashboard URL, e.g. https://your-app.vercel.app
+      - { key: MAIL_BACKEND, value: resend }
+      - { key: MAIL_FROM, sync: false }             # e.g. Caleb's PhantomBot <no-reply@yourdomain.com>
+      - { key: RESEND_API_KEY, sync: false }

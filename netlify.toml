@@ -1,0 +1,10 @@
+# Netlify builds the Next.js app in dashboard/. The Next.js runtime plugin is added automatically for Next 14.
+[build]
+  base = "dashboard"
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # BACKEND_URL is baked into the rewrite rules, and Netlify's secret scanner would otherwise fail the build on it
+  SECRETS_SCAN_OMIT_KEYS = "BACKEND_URL,NEXT_PUBLIC_API_URL,NEXT_PUBLIC_ENABLE_METAAPI"

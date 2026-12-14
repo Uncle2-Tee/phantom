@@ -1,0 +1,3 @@
+requests>=2.31
+psutil>=5.9
+MetaTrader5>=5.0.45     # Windows only

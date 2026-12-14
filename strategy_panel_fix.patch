@@ -1,0 +1,26 @@
+diff --git a/dashboard/src/app/(app)/accounts/[id]/page.tsx b/dashboard/src/app/(app)/accounts/[id]/page.tsx
+index be6aa32..7d12673 100644
+--- a/dashboard/src/app/(app)/accounts/[id]/page.tsx
++++ b/dashboard/src/app/(app)/accounts/[id]/page.tsx
+@@ -111,7 +111,7 @@ export default function AccountDetail() {
+         </section>
+       </div>
+ 
+-      {a.status === "active" && a.provider === "metaapi" && <StrategyPanel account={a} />}
++      {a.status === "active" && a.provider === "local" && <StrategyPanel account={a} />}
+ 
+       <Dialog open={delOpen} onClose={() => setDelOpen(false)} title="Remove this account?">
+         <p className="muted">Type the login number <strong className="num">{a.login}</strong> to confirm.</p>
+diff --git a/dashboard/src/lib/types.ts b/dashboard/src/lib/types.ts
+index 910e94d..aa2ba8a 100644
+--- a/dashboard/src/lib/types.ts
++++ b/dashboard/src/lib/types.ts
+@@ -16,7 +16,7 @@ export type RiskSettings = {
+ 
+ export type Account = {
+   id: string;
+-  provider: "metaapi" | "metaapi";
++  provider: "local" | "metaapi";
+   login: string;
+   server: string;
+   label: string | null;

@@ -1,0 +1,16 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+sqlalchemy[asyncio]>=2.0
+aiosqlite>=0.20
+asyncpg>=0.29
+pydantic>=2.6
+pydantic-settings>=2.2
+email-validator>=2.1
+argon2-cffi>=23.1
+PyJWT>=2.8
+pyotp>=2.9
+cryptography>=42
+httpx>=0.27
+pytest>=8
+-e ../quant     # strategy catalog + validation (pure Python, no dependencies)
+# optional: boto3 (AWS KMS), metaapi-cloud-sdk (option B)

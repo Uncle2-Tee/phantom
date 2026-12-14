@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: quant
+Version: 0.1.0
+Summary: Strategies, indicators and a backtest harness shared by the live worker and the backtester
+Requires-Python: >=3.10

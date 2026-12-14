@@ -1,0 +1,8 @@
+**/node_modules
+**/.next
+**/__pycache__
+**/.pytest_cache
+**/*.db
+**/.env
+dashboard
+worker_agent

@@ -1,0 +1,7 @@
+{
+  "name": "phantom",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix dashboard run dev"
+  }
+}
